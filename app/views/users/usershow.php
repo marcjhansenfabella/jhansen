@@ -243,9 +243,7 @@ if (!isset($users) || !is_array($users)) {
       <?php if (!empty($pagination_links)) echo $pagination_links; ?>
     </div>
 
-    <div style="text-align:center;">
-      <a href="<?= site_url('users/create'); ?>" class="btn btn-blue">+ Create New Record</a>
-    </div>
+   
   </div>
 </body>
 </html>
