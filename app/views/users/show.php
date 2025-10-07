@@ -247,7 +247,7 @@ if (!isset($_SESSION['user_id'])) {
 </head>
 <body>
   <div class="container">
-    <a href="<?= site_url('/home'); ?>" class="logout-btn">Logout</a>
+    <a href="<?= site_url('/'); ?>" class="logout-btn">Logout</a>
     <h1>Student Records</h1>
 
     <div class="search-container">

@@ -199,7 +199,7 @@ if (!isset($users) || !is_array($users)) {
     <h1>STUDENTS</h1>
 
     <div class="top-actions">
-      <a href="<?= site_url('/home'); ?>" class="btn btn-red">Logout</a>
+      <a href="<?= site_url('/'); ?>" class="btn btn-red">Logout</a>
     </div>
 
     <div class="search-container">
