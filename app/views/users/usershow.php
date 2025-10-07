@@ -13,223 +13,194 @@ if (!isset($users) || !is_array($users)) {
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-light: #e6f0fa;
-      --glass-bg: rgba(255, 255, 255, 0.55);
-      --text-main: #1e293b;
-      --accent-blue: #3b82f6;
-      --accent-blue-dark: #2563eb;
-      --accent-delete: #ef4444;
-      --border: rgba(255,255,255,0.3);
-      --font-display: 'Oxanium', sans-serif;
-      --font-mono: 'Share Tech Mono', monospace;
-      --blur: blur(18px);
-      --shadow-blue: 0 8px 30px rgba(59,130,246,0.25);
+      --bg-color: #e8f0fe;
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --text-color: #1e3a8a;
+      --accent: #2563eb;
+      --accent-hover: #1e40af;
+      --border: rgba(37, 99, 235, 0.2);
+      --shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+      --radius: 14px;
     }
 
     body {
-      background: var(--bg-light);
-      font-family: var(--font-mono);
-      color: var(--text-main);
       margin: 0;
-      padding: 2rem 1rem;
+      padding: 2rem;
+      min-height: 100vh;
+      background: var(--bg-color);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
       display: flex;
       justify-content: center;
-      min-height: 100vh;
-      background-image: 
-        radial-gradient(circle at top left, rgba(59,130,246,0.15), transparent 40%),
-        radial-gradient(circle at bottom right, rgba(59,130,246,0.1), transparent 40%);
-    }
-
-    @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(25px); }
-      100% { opacity: 1; transform: translateY(0); }
+      align-items: flex-start;
     }
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1000px;
       background: var(--glass-bg);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2.5rem;
-      box-shadow: var(--shadow-blue);
-      animation: fadeSlideUp 0.9s ease;
+      backdrop-filter: blur(10px);
     }
 
     h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
       text-align: center;
-      color: var(--accent-blue-dark);
-      text-shadow: 0 2px 8px rgba(59,130,246,0.3);
-      margin-bottom: 2rem;
-      letter-spacing: 1.5px;
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
     }
 
-    /* Search */
+    /* Search Bar */
     .search-container {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 0.75rem;
+      gap: 0.8rem;
       margin-bottom: 2rem;
     }
 
     .search-container input {
-      flex: 1;
-      max-width: 400px;
-      padding: 0.7rem 1.2rem;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      width: 280px;
       font-size: 1rem;
-      outline: none;
       transition: all 0.3s ease;
     }
 
     .search-container input:focus {
+      border-color: var(--accent);
       outline: none;
-      border-color: var(--accent-blue);
-      box-shadow: var(--shadow-blue);
+      box-shadow: 0 0 6px rgba(37, 99, 235, 0.3);
     }
 
     .search-container button {
       padding: 0.7rem 1.2rem;
-      background: var(--accent-blue);
-      border: none;
+      background: var(--accent);
       color: #fff;
-      font-family: var(--font-display);
-      font-weight: 700;
-      text-transform: uppercase;
-      border-radius: 10px;
+      border: none;
+      border-radius: var(--radius);
       cursor: pointer;
-      transition: all 0.3s ease;
+      font-weight: 600;
+      transition: background 0.3s ease;
     }
 
     .search-container button:hover {
-      background: var(--accent-blue-dark);
-      box-shadow: var(--shadow-blue);
+      background: var(--accent-hover);
     }
 
     /* Table */
-    .table-responsive { overflow-x: auto; }
+    .table-responsive {
+      overflow-x: auto;
+    }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 2rem;
-      border-radius: 12px;
+      background: #fff;
+      border-radius: var(--radius);
       overflow: hidden;
-      background: rgba(255,255,255,0.55);
-      backdrop-filter: blur(10px);
     }
 
-    thead { background: rgba(59,130,246,0.12); }
+    thead {
+      background: var(--accent);
+      color: #fff;
+    }
 
     th, td {
       padding: 1rem;
-      border-bottom: 1px solid var(--border);
       text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
     }
 
-    th {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      color: var(--accent-blue-dark);
-      letter-spacing: 1px;
+    tbody tr:hover {
+      background: rgba(37, 99, 235, 0.05);
     }
-
-    tbody tr { transition: background 0.3s ease; }
-    tbody tr:hover { background: rgba(59,130,246,0.08); }
-
-    /* Action Links */
-    .action-links a {
-      margin-right: 0.8rem;
-      text-decoration: none;
-      font-weight: 700;
-      transition: all 0.3s ease;
-    }
-
-    .action-links a:first-child { color: var(--accent-blue); }
-    .action-links a:first-child:hover { text-decoration: underline; }
-    .action-links a.delete-link { color: var(--accent-delete); }
-    .action-links a.delete-link:hover { text-decoration: underline; }
-
-    
-
 
     /* Buttons */
-    .create-record-btn {
+    .btn {
       display: inline-block;
-      padding: 0.9rem 1.5rem;
-      border: none;
-      color: #fff;
-      background: var(--accent-blue);
-      text-transform: uppercase;
-      font-family: var(--font-display);
-      font-weight: 700;
-      border-radius: 12px;
+      padding: 0.8rem 1.3rem;
+      border-radius: var(--radius);
       text-decoration: none;
+      font-weight: 600;
+      text-transform: uppercase;
       transition: all 0.3s ease;
     }
 
-    .create-record-btn:hover {
-      background: var(--accent-blue-dark);
-      box-shadow: var(--shadow-blue);
+    .btn-blue {
+      background: var(--accent);
+      color: white;
+      border: none;
     }
-   .pagination-container {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 2rem;
-}
 
-.pagination-container ul {
-  display: flex;       /* make list items horizontal */
-  gap: 0.6rem;         /* spacing between items */
-  padding: 0;
-  margin: 0;
-  list-style: none;    /* remove bullets */
-}
+    .btn-blue:hover {
+      background: var(--accent-hover);
+    }
 
-.pagination-container li {
-  list-style: none;
-}
+    .btn-red {
+      background: #ef4444;
+      color: white;
+    }
 
-.pagination-container a,
-.pagination-container strong {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  color: #fff;
-  background: var(--accent-blue);
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-blue);
-  border: none;
-}
+    .btn-red:hover {
+      background: #dc2626;
+    }
 
-.pagination-container a:hover {
-  background: var(--accent-blue-dark);
-  transform: translateY(-2px);
-}
+    /* Pagination */
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+    }
 
-.pagination-container strong {
-  background: #0077b6;
-  cursor: default;
-}
+    .pagination-container ul {
+      display: flex;
+      gap: 0.6rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .pagination-container a,
+    .pagination-container strong {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .pagination-container a:hover {
+      background: var(--accent-hover);
+    }
+
+    .pagination-container strong {
+      background: var(--accent-hover);
+      cursor: default;
+    }
+
+    /* Top-right logout */
+    .top-actions {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
 
   </style>
 </head>
 <body>
   <div class="container">
     <h1>STUDENTS</h1>
+
+    <div class="top-actions">
+      <a href="<?= site_url('/home'); ?>" class="btn btn-red">Logout</a>
+    </div>
 
     <div class="search-container">
       <form action="<?= site_url('users/show'); ?>" method="get">
@@ -238,50 +209,43 @@ if (!isset($users) || !is_array($users)) {
         <button type="submit">Search</button>
       </form>
     </div>
-      <div style="text-align: right; margin-bottom: 1rem;">
-  <a href="<?= site_url('/home'); ?>" class="create-record-btn" style="background:#ef4444;">
-    Logout
-  </a>
 
-    <div class="table-wrapper">
-  <div class="table-responsive">
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Last Name</th>
-          <th>First Name</th>
-          <th>Email</th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if (!empty($users)): ?>
-          <?php foreach ($users as $user): ?>
-            <tr>
-              <td><?= htmlspecialchars($user['id']); ?></td>
-              <td><?= htmlspecialchars($user['last_name'] ?? ''); ?></td>
-              <td><?= htmlspecialchars($user['first_name'] ?? ''); ?></td>
-              <td><?= htmlspecialchars($user['email']); ?></td>
-            </tr>
-          <?php endforeach; ?>
-        <?php else: ?>
+    <div class="table-responsive">
+      <table>
+        <thead>
           <tr>
-            <td colspan="4" style="text-align:center;">No users found</td>
+            <th>ID</th>
+            <th>Last Name</th>
+            <th>First Name</th>
+            <th>Email</th>
           </tr>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
-</div>
-    <div class="pagination-container">
-  <?php if (!empty($pagination_links)) echo $pagination_links; ?>
-</div>
+        </thead>
+        <tbody>
+          <?php if (!empty($users)): ?>
+            <?php foreach ($users as $user): ?>
+              <tr>
+                <td><?= htmlspecialchars($user['id']); ?></td>
+                <td><?= htmlspecialchars($user['last_name'] ?? ''); ?></td>
+                <td><?= htmlspecialchars($user['first_name'] ?? ''); ?></td>
+                <td><?= htmlspecialchars($user['email']); ?></td>
+              </tr>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <tr>
+              <td colspan="4" style="text-align:center;">No users found</td>
+            </tr>
+          <?php endif; ?>
+        </tbody>
+      </table>
+    </div>
 
+    <div class="pagination-container">
+      <?php if (!empty($pagination_links)) echo $pagination_links; ?>
+    </div>
 
     <div style="text-align:center;">
-      <a href="<?= site_url('users/create'); ?>" class="create-record-btn">+ Create New Record</a>
+      <a href="<?= site_url('users/create'); ?>" class="btn btn-blue">+ Create New Record</a>
     </div>
   </div>
-</div>
 </body>
 </html>

@@ -4,17 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | System Console</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #ffffff 100%);
-      --glass-bg: rgba(255, 255, 255, 0.15);
+      --bg-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
       --text-main: #1e293b;
       --text-light: #64748b;
-      --accent: #2563eb; /* modern blue */
-      --accent-glow: rgba(37, 99, 235, 0.6);
-      --shadow-glass: 0 8px 32px rgba(37, 99, 235, 0.1);
-      --radius: 18px;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
     }
 
     body {
@@ -23,39 +22,34 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: var(--bg-gradient);
       background-attachment: fixed;
       padding: 2rem;
     }
 
-    @keyframes fadeUp {
+    @keyframes fadeIn {
       0% { opacity: 0; transform: translateY(30px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
     .container {
       width: 100%;
-      max-width: 520px;
-      background: var(--glass-bg);
+      max-width: 480px;
+      background: #ffffff;
       border-radius: var(--radius);
       padding: 2.5rem;
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: var(--shadow-glass);
       text-align: center;
-      animation: fadeUp 0.9s ease forwards;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.8s ease forwards;
     }
 
     h1 {
       font-size: clamp(1.8rem, 5vw, 2.4rem);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 2rem;
       color: var(--accent);
-      text-shadow: 0 0 10px var(--accent-glow);
-      letter-spacing: 1px;
-      animation: fadeUp 1s ease forwards;
+      letter-spacing: 0.5px;
     }
 
     .btn-group {
@@ -68,30 +62,29 @@
     .main-btn {
       display: inline-block;
       width: 100%;
-      max-width: 280px;
+      max-width: 260px;
       padding: 0.9rem 1rem;
       border-radius: var(--radius);
-      border: 2px solid var(--accent);
-      background: rgba(255, 255, 255, 0.25);
-      color: var(--accent);
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
       font-size: 1rem;
       font-weight: 600;
       text-decoration: none;
       text-align: center;
       transition: all 0.3s ease;
-      box-shadow: 0 0 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
     }
 
     .main-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 20px var(--accent-glow);
+      background: var(--accent-hover);
       transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(37, 99, 235, 0.4);
     }
 
-    /* Add subtle floating animation for modern vibe */
+    /* Add a subtle hover float effect on the whole container */
     .container:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       transition: transform 0.3s ease;
     }
 
@@ -102,6 +95,9 @@
       h1 {
         font-size: 1.7rem;
         margin-bottom: 1.5rem;
+      }
+      .main-btn {
+        max-width: 100%;
       }
     }
   </style>
